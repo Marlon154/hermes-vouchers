@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+
+# Never commit real vouchers
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+/backups/
+/files/
+/shown/
+uv.lock

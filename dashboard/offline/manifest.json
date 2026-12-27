@@ -1,0 +1,8 @@
+{
+  "name": "Vouchers",
+  "short_name": "Vouchers",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }]
+}

@@ -1,0 +1,25 @@
+[project]
+name = "hermes-vouchers"
+version = "2.0.0"
+description = "Vouchers, coupons, gift cards and loyalty cards for Hermes Agent"
+requires-python = ">=3.11"
+dependencies = ["zxing-cpp>=3.2,<4"]
+
+[dependency-groups]
+dev = ["fastapi", "httpx", "pillow", "pytest>=8", "python-multipart", "ruff>=0.14"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+# The repository root is itself a package, which the default import mode would try to import.
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "SIM", "UP", "W"]
+ignore = ["RUF001", "RUF002", "RUF003"] # the texts use typographic characters on purpose
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Body", "fastapi.File"]

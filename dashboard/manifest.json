@@ -1,0 +1,8 @@
+{
+  "name": "vouchers",
+  "label": "Vouchers",
+  "description": "API and offline page of the vouchers plugin. The page itself is desktop/plugin.js.",
+  "version": "2.0.0",
+  "tab": { "path": "/vouchers", "hidden": true },
+  "api": "plugin_api.py"
+}
