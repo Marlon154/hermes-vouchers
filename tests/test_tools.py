@@ -102,8 +102,4 @@ def test_manifest_matches_the_registered_tools():
     plugin.register(context)
     manifest = (ROOT / "plugin.yaml").read_text()
     assert context.tools == re.findall(r"^  - (voucher_\w+)$", manifest, re.M)
-    version = re.search(r"^version: (.+)$", manifest, re.M)[1]
     assert context.skills == context.commands == ["vouchers"]
-    dashboard = json.loads((ROOT / "dashboard" / "manifest.json").read_text())
-    assert dashboard["version"] == version
-    assert f'version = "{version}"' in (ROOT / "pyproject.toml").read_text()

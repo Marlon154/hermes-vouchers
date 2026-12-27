@@ -95,6 +95,14 @@ hermes plugins update vouchers
 hermes gateway restart
 ```
 
+`hermes plugins list` shows the installed version, and the [changelog](../CHANGELOG.md) what changed. Hermes installs the
+newest commit on `main`. To stay on a certain release, install its full commit id, which is on the
+[releases page](https://github.com/Marlon154/hermes-vouchers/releases):
+
+```bash
+hermes plugins install Marlon154/hermes-vouchers --ref <commit id> --enable
+```
+
 The database is upgraded on first use. An older plugin version refuses a newer database instead of damaging it.
 
 ## Replacing version 1.0.0

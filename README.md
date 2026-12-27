@@ -1,5 +1,7 @@
 # Vouchers for Hermes Agent
 
+[![Checks](https://github.com/Marlon154/hermes-vouchers/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/Marlon154/hermes-vouchers/actions/workflows/checks.yml)
+
 A [Hermes Agent](https://github.com/NousResearch/hermes-agent) plugin for vouchers, coupons, gift cards and loyalty
 cards. Inspired by [VoucherVault](https://github.com/l4rm4nd/VoucherVault), but inside Hermes: you can use it by chat or
 on its own page in the Hermes Webapp.

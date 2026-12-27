@@ -1,0 +1,38 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14"] # the oldest supported version and the one Hermes ships
+    steps:
+      - uses: actions/checkout@v7
+      # Pinned to a commit, because setup-uv is not from GitHub and has no moving major tag.
+      - uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # 8.2.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv run ruff check .
+      - run: uv run pytest
+      - run: uv run scripts/release.py check
+
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the syntax
+        run: |
+          for file in desktop/plugin.js dashboard/offline/*.js; do
+            cp "$file" "$RUNNER_TEMP/check.mjs"
+            node --check "$RUNNER_TEMP/check.mjs" || { echo "::error file=$file::Syntax error"; exit 1; }
+          done

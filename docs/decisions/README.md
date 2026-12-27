@@ -18,6 +18,7 @@ rewritten. If one changes, add a new file and set the old one's status to "Repla
 | [0011](0011-agent-asks-before-saving.md) | The agent asks before saving and cannot delete |
 | [0012](0012-api-returns-json-only.md) | The API returns JSON only, also for files |
 | [0013](0013-scope.md) | What is left out |
+| [0014](0014-versions-and-releases.md) | Semantic versions, one tag per release, `main` always usable |
 
 New files use this form:
 

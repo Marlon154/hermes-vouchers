@@ -1,8 +1,11 @@
 # Changelog
 
-Versions follow [Semantic Versioning](https://semver.org).
+Versions follow [Semantic Versioning](https://semver.org); [decision 0014](docs/decisions/0014-versions-and-releases.md)
+says what that means here. Write every notable change under "Unreleased".
 
-## 2.0.0 (unreleased)
+## Unreleased
+
+## 2.0.0 - 2026-12-27
 
 A new implementation for the Hermes Webapp. It shares its plugin name with the earlier 1.0.0, which had a tab in the old
 Hermes dashboard and was never published here, and replaces it. It does not read the database of 1.0.0; see
