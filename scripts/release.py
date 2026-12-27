@@ -43,7 +43,7 @@ def current() -> str:
 
 
 def notes() -> str:
-    """The changelog text of the current version, without its heading and with links that work outside the repository."""
+    """The changelog text of the current version, with links that also work outside the repository."""
     section = re.search(
         rf"^## {re.escape(current())} - \d{{4}}-\d\d-\d\d\n(.*?)(?=^## |\Z)", _read("CHANGELOG.md"),
         re.MULTILINE | re.DOTALL)

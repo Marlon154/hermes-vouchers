@@ -31,7 +31,8 @@ def test_set_changes_every_file_and_the_changelog(copy):
     release.set_version("2.1.0", date(2026, 6, 1))
     assert release.current() == "2.1.0" and release.problems("v2.1.0") == []
     assert release.notes() == f"- [New]({release.REPOSITORY}/blob/v2.1.0/docs/a.md)"
-    assert "## Unreleased\n\n## 2.1.0 - 2026-06-01\n\n- [New](docs/a.md)\n\n## 2.0.0" in (copy / "CHANGELOG.md").read_text()
+    changelog = (copy / "CHANGELOG.md").read_text()
+    assert "## Unreleased\n\n## 2.1.0 - 2026-06-01\n\n- [New](docs/a.md)\n\n## 2.0.0" in changelog
     with pytest.raises(SystemExit, match="nothing under"):
         release.set_version("2.2.0", date(2026, 6, 2))
 
